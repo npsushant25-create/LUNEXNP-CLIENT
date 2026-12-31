@@ -1,0 +1,16 @@
+name: Apply LUNEXNP
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git apply --index lunexnp.patch
+          git rm -q lunexnp.patch
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git commit -m "Rebrand to LUNEXNP CLIENT"
+          git push
